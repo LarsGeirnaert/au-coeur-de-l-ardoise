@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Au Cœur de l'Ardoise | La Morepire</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        #navbar {
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2c5f2d;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2c5f2d;
+        }
+
+        .btn-primary {
+            background: #2c5f2d;
+            color: white !important;
+            padding: 8px 20px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #1e4620;
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #333 !important;
+            padding: 10px 25px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Language Switcher */
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            margin-left: 20px;
+        }
+
+        .lang-switch a {
+            text-decoration: none;
+            color: #333;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+
+        .lang-switch a.active {
+            color: #2c5f2d;
+            border-bottom: 2px solid #2c5f2d;
+        }
+
+        .lang-switch a:hover:not(.active) {
+            color: #a4c639;
+        }
+
+        .lang-divider {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+
+        /* Hero Section */
+        .hero {
+            height: 600px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('images/aucoeurdelardoise-intro.jpg') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero h1 span {
+            color: #a4c639;
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .hero-buttons a {
+            padding: 15px 40px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-light {
+            background: #f9f9f9;
+        }
+
+        .section-dark {
+            background: #2c2c2c;
+            color: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #2c5f2d;
+        }
+
+        .section-dark .section-header h2 {
+            color: #a4c639;
+        }
+
+        .quote {
+            font-size: 18px;
+            font-style: italic;
+            color: #666;
+        }
+
+        .section-dark .quote {
+            color: #ccc;
+        }
+
+        /* Grid Layouts */
+        .grid-2-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .text-block p {
+            margin-bottom: 20px;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 20px;
+        }
+
+        .feature-item i {
+            font-size: 30px;
+            color: #2c5f2d;
+            min-width: 50px;
+        }
+
+        .section-dark .feature-item i {
+            color: #a4c639;
+        }
+
+        .feature-item h3 {
+            margin-bottom: 10px;
+            color: #2c5f2d;
+        }
+
+        .section-dark .feature-item h3 {
+            color: #a4c639;
+        }
+
+        /* Activities */
+        .detailed-activities {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        .activity-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .activity-row.reverse {
+            direction: rtl;
+        }
+
+        .activity-row.reverse > * {
+            direction: ltr;
+        }
+
+        .activity-image {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .activity-content h3 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #a4c639;
+        }
+
+        .target-group {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .activity-details {
+            list-style: none;
+            margin: 20px 0;
+            padding-left: 0;
+        }
+
+        .activity-details li {
+            padding: 10px 0;
+            border-bottom: 1px solid #555;
+            color: #ddd;
+        }
+
+        .activity-details li:last-child {
+            border-bottom: none;
+        }
+
+        .activity-footer {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #555;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #a4c639;
+        }
+
+        .notice {
+            color: #ff9800;
+            font-size: 12px;
+        }
+
+        .activity-pricing {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .activity-pricing div {
+            padding: 10px 0;
+            color: #ddd;
+        }
+
+        .activity-pricing span {
+            color: #a4c639;
+            font-weight: 700;
+        }
+
+        /* Facilities */
+        .facility-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .facility-gallery {
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .facility-gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .facility-info {
+            padding: 30px;
+        }
+
+        .facility-info h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #2c5f2d;
+        }
+
+        .facility-info p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .feature-list-small {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .feature-list-small li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .feature-list-small li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2c5f2d;
+            font-weight: bold;
+        }
+
+        /* Info Boxes */
+        .info-box {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .section-dark .info-box {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .info-box h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #2c5f2d;
+        }
+
+        .section-dark .info-box h3 {
+            color: #a4c639;
+        }
+
+        .modern-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .modern-table tr {
+            border-bottom: 1px solid #eee;
+        }
+
+        .section-dark .modern-table tr {
+            border-bottom: 1px solid #444;
+        }
+
+        .modern-table td, .modern-table th {
+            padding: 15px 0;
+            text-align: left;
+        }
+
+        .modern-table thead {
+            background: #f5f5f5;
+            font-weight: 600;
+        }
+
+        .section-dark .modern-table thead {
+            background: #333;
+        }
+
+        .small-text {
+            font-size: 12px;
+            color: #999;
+            margin-top: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer h3 {
+            color: #a4c639;
+            margin-bottom: 15px;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+            color: #ccc;
+        }
+
+        .footer i {
+            margin-right: 10px;
+            color: #a4c639;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #2c5f2d;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #a4c639;
+            color: #1a1a1a;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            color: #999;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .hidden-mobile {
+            display: inline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .grid-2-col, .activity-row {
+                grid-template-columns: 1fr;
+            }
+
+            .activity-row.reverse {
+                direction: ltr;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header h2 {
+                font-size: 30px;
+            }
+
+            .hidden-mobile {
+                display: none;
+            }
+
+            .lang-switch {
+                margin-left: 0;
+                margin-right: 15px;
+            }
+        }
+
+        .social-links a i {
+            margin-right: 0; /* Haalt de ongewenste marge weg */
+            color: white;    /* Zorgt dat ze netjes wit blijven, of gebruik #1a1a1a voor hover */
+        }
+
+        .social-links a:hover i {
+            color: #1a1a1a;  /* Zorgt dat het icoon donker wordt als de knop groen wordt */
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" style="display: flex; align-items: center; gap: 10px;">
+                <img src="images/aucoeurdelardoise-logo.png" alt="Logo Au Cœur de l'Ardoise">
+                <span class="hidden-mobile">Au Cœur de l'Ardoise</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#home">Accueil</a></li>
+                <li><a href="#ontdek">La Mine</a></li>
+                <li><a href="#activiteiten">Activités</a></li>
+                <li><a href="#praktisch">Infos Pratiques</a></li>
+                <li><a href="#contact" class="btn-primary">Contact</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <div class="lang-switch">
+                    <a href="index.html">NL</a>
+                    <span class="lang-divider">|</span>
+                    <a href="#" class="active">FR</a> 
+                </div>
+
+                <div class="hamburger">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>Au Cœur de l'Ardoise<br><span>La Morepire</span></h1>
+            <p class="hero-subtitle">Descendez à 25 mètres sous terre et découvrez un monde exceptionnel.</p>
+            <div class="hero-buttons">
+                <a href="#praktisch" class="btn-primary">Planifiez votre visite</a>
+                <a href="#ontdek" class="btn-secondary">Plus d'informations</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="ontdek" class="section-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Une descente dans la mine</h2>
+                <p class="quote">"Il faut descendre pour savoir ce que l'on ressent"</p>
+            </div>
+            
+            <div class="grid-2-col">
+                <div class="text-block">
+                    <p>Descendez dans les souterrains de l'Ardenne et découvrez le monde impressionnant des 'scailtons', ces mineurs qui y ont extrait l'ardoise pendant 90 ans.</p>
+                    <p>Partez à la découverte, à votre propre rythme, des galeries souterraines, des salles gigantesques ouvertes à l'explosif, des rails et des wagonnets, témoins silencieux d'un passé industriel glorieux, aujourd'hui totalement oublié.</p>
+                </div>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <i class="fa-solid fa-clock"></i>
+                        <div>
+                            <h3>Visite d'une heure</h3>
+                            <p>Un parcours surprenant de près d'1 km sur la géologie, les techniques d'extraction et les conditions de travail.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-headphones"></i>
+                        <div>
+                            <h3>Audioguide multilingue</h3>
+                            <p>Visitez la mine à votre propre rythme avec des haut-parleurs en FR, NL et Wallon. Sûr et idéal pour les familles.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <div>
+                            <h3>Visites guidées</h3>
+                            <p>Vous préférez le témoignage personnel d'un ancien mineur ? Réservez un guide (max. 25 pers).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="activiteiten" class="section-dark">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Activités & Formules</h2>
+                <p>Rendez votre visite encore plus spéciale avec nos formules spécialement conçues. Idéal pour les groupes, les familles et les teambuildings.</p>
+            </div>
+            
+            <div class="detailed-activities">
+                
+                <div class="activity-row">
+                    <div class="activity-image" style="background-image: url('images/la-mine-gourmande-1.jpg');"></div>
+                    <div class="activity-content">
+                        <h3>🍽️ La Mine Gourmande</h3>
+                        <p class="target-group"><strong>À partir de 10 personnes</strong> | Formule tout compris</p>
+                        <p>Combinez votre visite guidée de la mine avec une découverte de la gastronomie locale. Accompagné d'un guide, vous descendez à 25 mètres sous terre pour une découverte personnalisée.</p>
+                        <ul class="activity-details">
+                            <li><strong>Apéritif :</strong> Servi dans une salle souterraine privée avec ses garnitures.</li>
+                            <li><strong>Plat principal :</strong> Dans une immense salle souterraine, notre traiteur sert une soupe fraîche, suivie des <em>"canadas aux rousses"</em> (ragoût typique de pommes de terre, oignons, 3 viandes et salade). Vin et eau à volonté.</li>
+                            <li><strong>Dessert :</strong> Dessert maison et une bonne tasse de café en surface (sur la terrasse par beau temps).</li>
+                        </ul>
+                        <div class="activity-footer">
+                            <span class="price">57,00 € par participant</span>
+                            <span class="notice">⚠️ Réservation obligatoire au moins 10 jours à l'avance.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activity-row reverse">
+                    <div class="activity-image" style="background-image: url('images/visite-aperitive-1.jpg');"></div>
+                    <div class="activity-content">
+                        <h3>🥂 Visite Apéritive</h3>
+                        <p class="target-group"><strong>À partir de 10 personnes</strong> | Tous les jours sur réservation</p>
+                        <p>Terminez votre visite en beauté dans la dernière salle souterraine par une dégustation de produits du terroir. Les amuse-bouches (biscuits salés, fromage, jambon) sont servis sur des plateaux en... ardoise bien sûr !</p>
+                        <ul class="activity-details">
+                            <li><strong>5 bières locales :</strong> Brassées à proximité (Grandvoir, Florenville, Rochehaut).</li>
+                            <li><strong>5 apéritifs régionaux :</strong> Dont un apéritif unique servi chaud (un succès depuis 20 ans).</li>
+                            <li><strong>Sans alcool :</strong> Diverses boissons rafraîchissantes disponibles.</li>
+                        </ul>
+                        <div class="activity-pricing">
+                            <div><strong>Apéritif court</strong> (1 verre + amuses-bouches) : <span>5,00 € p.p.</span></div>
+                            <div><strong>Apéritif long</strong> (2 verres + amuses-bouches) : <span>8,00 € p.p.</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activity-row">
+                    <div class="activity-image" style="background-image: url('images/60.webp');"></div>
+                    <div class="activity-content">
+                        <h3>🌳 Pour oublier un instant le monde</h3>
+                        <p class="target-group"><strong>Pour familles & amis</strong> | Excursion d'une journée complète</p>
+                        <p>Partez pour une journée et composez vous-même votre programme pour en profiter à votre rythme. Inspirez et expirez profondément. Mettez votre téléphone en silencieux, écoutez le silence et les rires des enfants.</p>
+                        <ul class="activity-details">
+                            <li><strong>Sous terre :</strong> Visite de la mine à votre propre rythme (départ toutes les 7 minutes avec système audio).</li>
+                            <li><strong>Adrénaline :</strong> Repoussez vos limites sur les parcours accrobranche de <em>Cap Nature</em> juste au-dessus de la mine.</li>
+                            <li><strong>Nature & Détente :</strong> Reprenez votre souffle sur la terrasse. Faites d'interminables promenades à pied ou en VTT dans les forêts environnantes.</li>
+                            <li><strong>Transport Original :</strong> Partez à la découverte en e-train (train électrique à pédales sur l'ancienne voie) ou en trottinettes électriques tout-terrain (à partir de 14 ans).</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="galerij" class="section-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Galerie</h2>
+                <p>Découvrez la beauté de notre mine et de nos installations</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                <div style="border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <img src="images/61.webp" alt="Galerie de la mine" style="width: 100%; height: 250px; object-fit: cover;">
+                </div>
+                <div style="border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <img src="images/62.webp" alt="Galerie de la mine" style="width: 100%; height: 250px; object-fit: cover;">
+                </div>
+                <div style="border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <img src="images/63.webp" alt="Détail de la mine" style="width: 100%; height: 250px; object-fit: cover;">
+                </div>
+                <div style="border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <img src="images/49.webp" alt="Boutique" style="width: 100%; height: 250px; object-fit: cover;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faciliteiten" class="section-light">
+        <div class="container">
+            <div class="grid-2-col">
+                
+                <div class="facility-card">
+                    <div class="facility-gallery">
+                        <img src="images/48.webp" alt="Boutique Ligne Ardoise">
+                    </div>
+                    <div class="facility-info">
+                        <h3>🛍️ La Boutique</h3>
+                        <p>Au fil du temps, nous avons élargi notre boutique avec un grand choix de produits divers, originaux et de grande qualité.</p>
+                        <ul class="feature-list-small">
+                            <li><strong>Ligne Ardoise :</strong> Sous-verres, plateaux à fromage et plaques de nom, tous fabriqués dans nos ateliers.</li>
+                            <li><strong>Minéraux & Bijoux :</strong> Vaste choix de pierres du monde entier.</li>
+                            <li><strong>Produits du Terroir :</strong> Apéritifs artisanaux dans des bouteilles décoratives.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-gallery">
+                        <img src="images/centre-d-interpretation-1.jpg" alt="Centre d'Interprétation">
+                    </div>
+                    <div class="facility-info">
+                        <h3>🏛️ Centre d'Interprétation</h3>
+                        <p>Découvrez l'histoire et les techniques de l'extraction de l'ardoise. Un complément parfait avant ou après votre descente dans la mine, où vous pourrez observer de près les outils authentiques des scailtons.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="praktisch" class="section-light">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Infos Pratiques & Tarifs</h2>
+            </div>
+            
+            <div class="grid-2-col">
+                <div class="info-box">
+                    <h3><i class="fa-regular fa-calendar-check"></i> Heures d'ouverture</h3>
+                    <p><strong>Attention :</strong> La température en bas est toujours de 11ºC, prévoyez des vêtements chauds ! Pour les visites individuelles, la réservation n'est pas nécessaire.</p>
+                    
+                    <table class="modern-table">
+                        <tr>
+                            <td><strong>Week-end</strong></td>
+                            <td>10h00 - 18h00*</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vacances scolaires</strong><br><small>(Tous les jours, sauf le lundi)</small></td>
+                            <td>10h00 - 18h00*</td>
+                        </tr>
+                    </table>
+                    <p class="small-text">*Dernière descente à 17h00.</p>
+                </div>
+
+                <div class="info-box">
+                    <h3><i class="fa-solid fa-ticket"></i> Tarifs</h3>
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Individuel</th>
+                                <th>Groupe (10+)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Adultes</strong></td>
+                                <td>14,00 €</td>
+                                <td>12,50 €</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Enfants (6-12)</strong></td>
+                                <td>7,00 €</td>
+                                <td>6,00 €</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Étudiants / Seniors (60+)</strong></td>
+                                <td>12,50 €</td>
+                                <td>11,50 €</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="small-text">En option : Réservation d'un guide 40,00 € (par groupe de max. 25 pers.)</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 60px; text-align: center;">
+                <h3 style="font-size: 24px; margin-bottom: 20px; color: #2c5f2d;">Accès</h3>
+                <img src="images/plan_acces.gif" alt="Carte d'accès" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>Au Cœur de l'Ardoise</h3>
+                    <p><i class="fa-solid fa-location-dot"></i> Rue du Babinay 1, <br>B-6880 BERTRIX</p>
+                    <p><i class="fa-solid fa-phone"></i> +32 61 41 45 21</p>
+                    <p><i class="fa-solid fa-envelope"></i> info@aucoeurdelardoise.be</p>
+                </div>
+                <div>
+                    <h3>Suivez-nous</h3>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/profile.php?id=100070177038308#" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3>Réservation</h3>
+                    <p>Contactez-nous directement par téléphone ou par e-mail pour des demandes spéciales, des réservations de groupe ou des événements d'entreprise.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Au Cœur de l'Ardoise. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // Dit script zorgt ervoor dat je op dezelfde sectie blijft bij het wisselen van taal
+        document.addEventListener('DOMContentLoaded', function() {
+            const langLinks = document.querySelectorAll('.lang-switch a:not(.active)');
+            
+            langLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // Haal de huidige sectie op (bijv. #activiteiten)
+                    const currentHash = window.location.hash;
+                    
+                    if (currentHash) {
+                        e.preventDefault(); // Stop de standaard klik
+                        const targetUrl = this.getAttribute('href');
+                        // Ga naar de nieuwe pagina mét de huidige hash eraan vastgeplakt
+                        window.location.href = targetUrl + currentHash;
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
